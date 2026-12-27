@@ -46,7 +46,7 @@ cd android && ./gradlew assembleDebug     # APKs bauen (Android SDK nötig)
 
 yt-dlp wird von beiden Apps alle drei Tage aktualisiert. Die Windows-App lädt yt-dlp und FFmpeg beim ersten Download, die Android-App bringt beides mit.
 
-Neues Release: Version in `desktop/package.json` und `android/app/build.gradle.kts` erhöhen, dann einen passenden Tag wie `v1.0.1` pushen.
+Neues Release: Version in `desktop/package.json` und `android/app/build.gradle.kts` erhöhen, dann auf GitHub ein Release mit passendem Tag wie `v1.0.1` anlegen (oder den Tag pushen). Der Workflow baut die Dateien und hängt sie an.
 
 ## Lizenz
 

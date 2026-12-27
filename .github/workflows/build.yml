@@ -121,5 +121,8 @@ jobs:
 
           Die Windows-App ist nicht signiert, daher kann SmartScreen warnen. Die APKs tragen einen Testschlüssel: Vor einem Update muss die alte Version deinstalliert werden.
           EOF
-          gh release create "$TAG" PandaTube-* SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --title "PandaTube ${TAG#v}" --notes-file ../notizen.md
+          # Das Release kann schon bestehen, wenn der Tag über GitHub angelegt wurde.
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "PandaTube ${TAG#v}" --notes ""
+          gh release upload "$TAG" PandaTube-* SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file ../notizen.md
