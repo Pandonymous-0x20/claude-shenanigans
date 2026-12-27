@@ -10,12 +10,12 @@ Videoplayer für YouTube mit Werbeblocker und Downloads, für Windows und Androi
 
 ## Installieren
 
-Fertige Dateien erzeugt der Workflow „Apps bauen“: auf GitHub unter **Actions** den neuesten Lauf öffnen und unten bei **Artifacts** herunterladen (GitHub-Anmeldung nötig).
+Die fertigen Dateien liegen unter [Releases](https://github.com/Pandonymous-0x20/claude-shenanigans/releases).
 
-| System | Artifact | Datei |
-| --- | --- | --- |
-| Windows 10/11 | `PandaTube-Windows` | `PandaTube-Setup-….exe` (Installation) oder `PandaTube-Portable-….exe` |
-| Android ab 10 | `PandaTube-Android` | `app-arm64-v8a-debug.apk` für fast alle Handys, `armeabi-v7a` für sehr alte |
+| System | Datei |
+| --- | --- |
+| Windows 10/11 | `PandaTube-Setup-….exe` (Installation) oder `PandaTube-Portable-….exe` |
+| Android ab 10 | `PandaTube-Android-…-arm64-v8a.apk` für fast alle Handys, `armeabi-v7a` für sehr alte |
 
 - Windows zeigt eventuell eine SmartScreen-Warnung, weil die App nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“.
 - Android fragt nach der Erlaubnis, Apps aus dieser Quelle zu installieren.
@@ -46,4 +46,8 @@ cd android && ./gradlew assembleDebug     # APKs bauen (Android SDK nötig)
 
 yt-dlp wird von beiden Apps alle drei Tage aktualisiert. Die Windows-App lädt yt-dlp und FFmpeg beim ersten Download, die Android-App bringt beides mit.
 
-Die Android-App nutzt [youtubedl-android](https://github.com/JunkFood02/youtubedl-android) (GPL-3.0). Wer sie weitergibt, muss sie deshalb ebenfalls unter GPL-3.0 stellen.
+Neues Release: Version in `desktop/package.json` und `android/app/build.gradle.kts` erhöhen, dann einen passenden Tag wie `v1.0.1` pushen.
+
+## Lizenz
+
+GPL-3.0, siehe [LICENSE](LICENSE). Die Android-App nutzt [youtubedl-android](https://github.com/JunkFood02/youtubedl-android), das unter derselben Lizenz steht.
