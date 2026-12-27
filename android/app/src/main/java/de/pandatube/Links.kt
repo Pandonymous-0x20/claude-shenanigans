@@ -7,6 +7,7 @@ object Links {
     private val ID = Regex("[\\w-]{11}")
     private val PATH = Regex("/(?:shorts|live|embed)/([^/]+).*")
     private val LINK = Regex("https?://\\S+")
+    private val GOOGLE = Regex("www\\.google\\.[a-z.]+")
     private val GOOGLE_LOGIN = Regex("accounts\\.google\\.[a-z.]+")
 
     private fun parse(url: String): URI? = runCatching { URI(url) }.getOrNull()
@@ -41,6 +42,8 @@ object Links {
         val host = uri.host ?: return false
         if (uri.scheme != "https") return false
         if (matches(host, "youtube.com")) return uri.path != "/redirect"
+        // Sicherheitsabfrage, zu der YouTube bei auffälligem Verkehr weiterleitet
+        if (GOOGLE.matches(host)) return uri.path.startsWith("/sorry/")
         return host == "youtu.be" || GOOGLE_LOGIN.matches(host)
     }
 }

@@ -25,6 +25,7 @@ Fertige Dateien erzeugt der Workflow „Apps bauen“: auf GitHub unter **Action
 
 - YouTube ändert seine Seite laufend und geht gegen Werbeblocker vor. Einzelne Werbung kann durchkommen, oder YouTube zeigt einen Hinweis. Anpassungen gehören nach `shared/`.
 - Google kann die Anmeldung in eingebetteten Browsern ablehnen. Ohne Konto funktioniert alles bis auf Abos, Kommentieren und altersbeschränkte Videos.
+- Meldet ein Download „Sign in to confirm you’re not a bot“, hält YouTube den Internetanschluss für automatisiert (häufig bei VPNs). Dann später oder ohne VPN erneut versuchen.
 - Nicht herunterladen lassen sich DRM-geschützte Videos (Kauf- und Leihfilme) sowie private, altersbeschränkte und Mitglieder-Videos.
 - Downloads und Werbeblocker verstoßen gegen die Nutzungsbedingungen von YouTube. Lade nur Videos herunter, bei denen du das darfst, etwa eigene oder frei lizenzierte.
 

@@ -40,6 +40,8 @@ function staysInApp(rawUrl) {
     const url = new URL(rawUrl);
     if (url.protocol !== 'https:') return false;
     if (isHost(url.hostname, 'youtube.com')) return url.pathname !== '/redirect';
+    // Sicherheitsabfrage, zu der YouTube bei auffälligem Verkehr weiterleitet
+    if (/^www\.google\.[a-z.]+$/.test(url.hostname)) return url.pathname.startsWith('/sorry/');
     return url.hostname === 'youtu.be' || /^accounts\.google\.[a-z.]+$/.test(url.hostname);
   } catch {
     return false;

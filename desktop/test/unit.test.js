@@ -54,6 +54,8 @@ test('Links werden erkannt', () => {
   assert.equal(staysInApp('https://www.youtube.com/redirect?q=x'), false);
   assert.equal(staysInApp('https://youtube.com.evil.com/'), false);
   assert.equal(staysInApp('https://accounts.google.com/x'), true);
+  assert.equal(staysInApp('https://www.google.com/sorry/index?continue=x'), true);
+  assert.equal(staysInApp('https://www.google.com/search?q=x'), false);
 });
 
 test('yt-dlp-Ausgabe wird gelesen', () => {

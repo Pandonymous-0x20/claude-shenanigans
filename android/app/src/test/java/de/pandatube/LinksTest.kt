@@ -32,6 +32,8 @@ class LinksTest {
         assertTrue(Links.staysInApp("https://m.youtube.com/feed"))
         assertFalse(Links.staysInApp("https://www.youtube.com/redirect?q=x"))
         assertFalse(Links.staysInApp("https://youtube.com.evil.com/"))
+        assertTrue(Links.staysInApp("https://www.google.com/sorry/index?continue=x"))
+        assertFalse(Links.staysInApp("https://www.google.com/search?q=x"))
     }
 
     @Test
