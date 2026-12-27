@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/tab_youtube" android:icon="@drawable/ic_play" android:title="@string/tab_youtube" />
+    <item android:id="@+id/tab_library" android:icon="@drawable/ic_library" android:title="@string/tab_library" />
+    <item android:id="@+id/action_blocker" android:icon="@drawable/ic_shield" android:title="@string/blocker_on" />
+    <item android:id="@+id/action_download" android:icon="@drawable/ic_download" android:title="@string/download" />
+</menu>

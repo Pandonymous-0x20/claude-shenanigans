@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src media:">
+<title>PandaTube</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button data-action="back" id="back" title="Zurück" aria-label="Zurück">←</button>
+  <button data-action="forward" id="forward" title="Vor" aria-label="Vor">→</button>
+  <button data-action="reload" title="Neu laden (F5)" aria-label="Neu laden">↻</button>
+  <nav>
+    <button data-page="youtube">YouTube</button>
+    <button data-page="library">Meine Videos <span id="active" class="badge" hidden></span></button>
+  </nav>
+  <span class="spacer"></span>
+  <button data-action="toggleAdblock" id="adblock" aria-pressed="true"></button>
+  <button data-action="downloadCurrent" id="download" class="primary">Herunterladen</button>
+</header>
+
+<main id="error" hidden>
+  <h1>YouTube ist nicht erreichbar</h1>
+  <p id="error-text"></p>
+  <button data-action="reload" class="primary">Erneut versuchen</button>
+</main>
+
+<main id="library" hidden>
+  <section id="player" hidden>
+    <video controls></video>
+    <div class="row">
+      <h1 id="player-title"></h1>
+      <button id="player-close">Schließen</button>
+    </div>
+  </section>
+
+  <form id="link-form" class="row">
+    <input id="link" type="text" placeholder="Video-Link einfügen" aria-label="Video-Link" required>
+    <select id="quality" aria-label="Qualität">
+      <option value="best">Beste Qualität</option>
+      <option value="1080">1080p</option>
+      <option value="720">720p</option>
+      <option value="480">480p</option>
+      <option value="audio">Nur Ton (MP3)</option>
+    </select>
+    <button class="primary">Herunterladen</button>
+  </form>
+  <p id="link-error" class="error" role="alert" hidden></p>
+
+  <section id="downloads"></section>
+
+  <div class="row folder">
+    <span>Ordner: <span id="dir"></span></span>
+    <button data-action="chooseDir">Ändern</button>
+  </div>
+  <p id="empty" hidden>Noch keine Videos. Öffne ein Video und klicke auf „Herunterladen“, oder füge oben einen Link ein.</p>
+  <section id="items"></section>
+</main>
+<script src="ui.js"></script>
+</body>
+</html>

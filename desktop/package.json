@@ -1,0 +1,45 @@
+{
+  "name": "pandatube",
+  "productName": "PandaTube",
+  "version": "1.0.0",
+  "description": "Videoplayer für YouTube mit Werbeblocker und Downloads",
+  "author": "PandaTube",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "dist": "electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "de.pandatube.desktop",
+    "files": [
+      "src/**",
+      "ui/**",
+      {
+        "from": "../shared",
+        "to": "shared"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "PandaTube-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "PandaTube-Portable-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

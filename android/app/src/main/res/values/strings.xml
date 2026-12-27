@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PandaTube</string>
+    <string name="tab_youtube">YouTube</string>
+    <string name="tab_library">Meine Videos</string>
+    <string name="download">Herunterladen</string>
+    <string name="blocker_on">Blocker an</string>
+    <string name="blocker_off">Blocker aus</string>
+    <string name="library_empty">Noch keine Videos. Öffne ein Video und tippe auf „Herunterladen“.</string>
+    <string name="link_hint">Video-Link</string>
+    <string name="link_invalid">Das ist kein gültiger Link.</string>
+    <string name="next">Weiter</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="dismiss">Ausblenden</string>
+    <string name="delete">Löschen</string>
+    <string name="delete_question">„%1$s“ endgültig löschen?</string>
+    <string name="download_started">Download gestartet</string>
+    <string name="status_waiting">Wartet …</string>
+    <string name="status_preparing">Wird vorbereitet …</string>
+    <string name="status_canceled">Abgebrochen</string>
+    <string name="status_done">Fertig</string>
+    <string name="progress">%1$d %%</string>
+    <string name="time_limit">Android hat den Download wegen des Zeitlimits beendet.</string>
+    <string name="no_file">yt-dlp hat keine Datei erzeugt.</string>
+    <string name="save_failed">Die Datei konnte nicht gespeichert werden.</string>
+    <string-array name="qualities">
+        <item>Beste Qualität</item>
+        <item>1080p</item>
+        <item>720p</item>
+        <item>480p</item>
+        <item>Nur Ton (MP3)</item>
+    </string-array>
+</resources>
